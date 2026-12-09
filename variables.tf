@@ -17,6 +17,10 @@ Optional:
     - tags
     - tags_all
     - target_name_server_metrics_enabled
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -34,6 +38,11 @@ EOT
       ip        = optional(string)
       ipv6      = optional(string)
       subnet_id = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

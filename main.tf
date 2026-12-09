@@ -20,5 +20,14 @@ resource "aws_route53_resolver_endpoint" "route53_resolver_endpoints" {
       subnet_id = ip_address.value.subnet_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
